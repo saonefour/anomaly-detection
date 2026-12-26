@@ -1,0 +1,18 @@
+experiments:
+  - configs/padim_r18_bottle.yaml
+  - configs/experiments/padim_r18_bottle_d200.yaml
+  - configs/experiments/padim_r18_bottle_l12.yaml
+  - configs/experiments/padim_r18_bottle_l23.yaml
+  - configs/experiments/padim_r18_bottle_eps0001.yaml
+  - configs/experiments/padim_r18_bottle_eps01.yaml
+  - configs/experiments/padim_r18_bottle_sigma2.yaml
+  - configs/experiments/padim_r18_bottle_img256.yaml
+
+  - configs/padim_r18_leather.yaml
+  - configs/experiments/padim_r18_leather_d200.yaml
+  - configs/experiments/padim_r18_leather_l12.yaml
+  - configs/experiments/padim_r18_leather_l23.yaml
+  - configs/experiments/padim_r18_leather_eps0001.yaml
+  - configs/experiments/padim_r18_leather_eps01.yaml
+  - configs/experiments/padim_r18_leather_sigma2.yaml
+  - configs/experiments/padim_r18_leather_img256.yaml

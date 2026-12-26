@@ -1,0 +1,5 @@
+experiments:
+  - configs/experiments/feature_seed/padim_r18_leather_split42_feature0.yaml
+  - configs/experiments/feature_seed/padim_r18_leather_l12_split42_feature0.yaml
+  - configs/experiments/feature_seed/padim_r18_leather_split42_feature1.yaml
+  - configs/experiments/feature_seed/padim_r18_leather_l12_split42_feature1.yaml

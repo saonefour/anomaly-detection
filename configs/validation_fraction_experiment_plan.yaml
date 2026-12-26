@@ -1,0 +1,4 @@
+experiments:
+  - configs/experiments/validation_fraction/padim_r18_leather_l12_seed0_val20.yaml
+  - configs/experiments/validation_fraction/padim_r18_leather_l12_seed1_val20.yaml
+  - configs/experiments/validation_fraction/padim_r18_leather_l12_seed42_val20.yaml

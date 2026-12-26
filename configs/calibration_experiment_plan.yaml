@@ -1,0 +1,4 @@
+experiments:
+  - configs/experiments/calibration/padim_r18_leather_l12_seed0_q099.yaml
+  - configs/experiments/calibration/padim_r18_leather_l12_seed1_q099.yaml
+  - configs/experiments/calibration/padim_r18_leather_l12_seed42_q099.yaml

@@ -1,0 +1,19 @@
+MVTec PaDiM Leather R18 L12 Val20 model artifacts
+Copyright (c) 2026 MVTec PaDiM contributors
+
+These model artifacts are licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+See LICENSE and https://creativecommons.org/licenses/by-nc-sa/4.0/.
+
+The artifacts were derived using the leather category of the MVTec Anomaly
+Detection Dataset (MVTec AD), provided by MVTec Software GmbH:
+https://www.mvtec.com/research-teaching/datasets/mvtec-ad
+
+MVTec AD is distributed under CC BY-NC-SA 4.0. Commercial use of the dataset
+is not permitted. When sharing these artifacts or derivative works, retain
+appropriate attribution and the same license.
+
+The frozen ResNet-18 backbone is loaded separately from torchvision with
+IMAGENET1K_V1 weights; those backbone weights are not bundled in this package.
+No endorsement by MVTec Software GmbH or the torchvision/ImageNet authors is
+implied.

@@ -1,0 +1,8 @@
+# Эксперимент 1: один слой ResNet-18 против multiscale-признаков.
+# TODO: Взять за основу configs/padim_r18_bottle.yaml.
+# TODO: Задать отдельное experiment_name и каталог артефактов.
+# TODO: В model.layers оставить только layer2.
+# TODO: Сохранить неизменными seed, данные, feature_dim, регуляризацию,
+#       сглаживание и runtime, чтобы сравнение с multiscale было честным.
+# TODO: Зафиксировать гипотезу: layer1 + layer2 + layer3 должны лучше
+#       обнаруживать дефекты разного масштаба, чем только layer2.

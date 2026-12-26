@@ -1,0 +1,36 @@
+experiment_name: padim_r18_bottle
+description: "Baseline PaDiM: ResNet-18, layer1+layer2+layer3, 100 случайных каналов."
+seed: 42
+
+data:
+  root: data
+  category: bottle
+  image_size: [224, 224]
+  val_fraction: 0.1
+
+model:
+  backbone: resnet18
+  layers:
+    - layer1
+    - layer2
+    - layer3
+  feature_dim: 100
+  cov_epsilon: 0.01
+  gaussian_sigma: 4.0
+
+runtime:
+  device: cpu
+  batch_size: 2
+  # На Windows начинаем с 0; после проверки можно увеличить.
+  num_workers: 0
+
+artifacts:
+  dir: artifacts/bottle/padim_r18
+
+evaluation:
+  normal_score_quantile: 0.95
+  normal_pixel_quantile: 0.999
+
+wandb:
+  project: mvtec-padim
+  mode: offline

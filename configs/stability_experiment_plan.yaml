@@ -1,0 +1,10 @@
+experiments:
+  - configs/experiments/stability/padim_r18_bottle_seed0.yaml
+  - configs/experiments/stability/padim_r18_bottle_l12_seed0.yaml
+  - configs/experiments/stability/padim_r18_bottle_seed1.yaml
+  - configs/experiments/stability/padim_r18_bottle_l12_seed1.yaml
+
+  - configs/experiments/stability/padim_r18_leather_seed0.yaml
+  - configs/experiments/stability/padim_r18_leather_l12_seed0.yaml
+  - configs/experiments/stability/padim_r18_leather_seed1.yaml
+  - configs/experiments/stability/padim_r18_leather_l12_seed1.yaml

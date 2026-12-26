@@ -1,0 +1,32 @@
+experiment_name: padim_r18_leather_img256
+description: "ResNet-18: входное разрешение 256x256 вместо 224x224."
+seed: 42
+
+data:
+  root: data
+  category: leather
+  image_size: [256, 256]
+  val_fraction: 0.1
+
+model:
+  backbone: resnet18
+  layers: [layer1, layer2, layer3]
+  feature_dim: 100
+  cov_epsilon: 0.01
+  gaussian_sigma: 4.0
+
+runtime:
+  device: cpu
+  batch_size: 2
+  num_workers: 0
+
+artifacts:
+  dir: artifacts/leather/padim_r18_img256
+
+evaluation:
+  normal_score_quantile: 0.95
+  normal_pixel_quantile: 0.999
+
+wandb:
+  project: mvtec-padim
+  mode: offline

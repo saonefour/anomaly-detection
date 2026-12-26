@@ -1,0 +1,33 @@
+experiment_name: padim_r18_leather_l12_seed0_val20
+description: "Калибровка l12: split/feature seed=0, 49 val_good, image quantile=0.95."
+seed: 0
+feature_seed: 0
+
+data:
+  root: data
+  category: leather
+  image_size: [224, 224]
+  val_fraction: 0.2
+
+model:
+  backbone: resnet18
+  layers: [layer1, layer2]
+  feature_dim: 100
+  cov_epsilon: 0.01
+  gaussian_sigma: 4.0
+
+runtime:
+  device: cpu
+  batch_size: 2
+  num_workers: 0
+
+artifacts:
+  dir: artifacts/leather/padim_r18_l12_seed0_val20
+
+evaluation:
+  normal_score_quantile: 0.95
+  normal_pixel_quantile: 0.999
+
+wandb:
+  project: mvtec-padim
+  mode: offline
