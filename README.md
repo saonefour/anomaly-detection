@@ -1,23 +1,29 @@
 # MVTec AD PaDiM на PyTorch
 
-Итоговые конфигурации, метрики, анализ ошибок и инструкции собраны в [финальном отчёте](REPORT.md).
+Самостоятельная реализация PaDiM для обнаружения и локализации аномалий в категориях MVTec AD `bottle` и `leather`: frozen ResNet-18, multiscale-признаки и Mahalanobis distance. Проект включает CLI fit/evaluate/infer, калибровку порогов, W&B offline, анализ устойчивости по seed, notebook-демо и 26 автоматических тестов.
 
-Самостоятельная реализация PaDiM для обнаружения и локализации аномалий в категориях MVTec AD `bottle` и `leather`. Используются frozen ResNet-18, multiscale-признаки, 100 случайных каналов и Mahalanobis distance. Итоговые конфигурации основаны на `layer1 + layer2`; проект включает CLI fit/evaluate/infer, калибровку порогов по `val_good`, W&B offline, анализ устойчивости по seed, notebook-демо и 26 автоматических тестов.
+**Результаты:** Image AUROC — **0.9960** на `bottle` и **0.9976** на `leather`; Pixel AUROC — **0.9864** и **0.9950** соответственно. MVTec test также использовался при сравнении экспериментов, поэтому это не полностью независимый holdout.
 
-Для выбранных конфигураций Image AUROC составляет **0.9960** на `bottle` и **0.9976** на `leather`, Pixel AUROC — **0.9864** и **0.9950** соответственно. Эти значения относятся к MVTec test, который также использовался при сравнении экспериментов; подробности и ограничения приведены в отчёте.
+[Финальный отчёт](REPORT.md) · [Модель Bottle на Hugging Face](https://huggingface.co/saonefour/mvtec-padim-bottle-r18-l12) · [Модель Leather на Hugging Face](https://huggingface.co/saonefour/mvtec-padim-leather-r18-l12-val20)
 
-## Окружение
+## Пример инференса
 
-Проект использует `.venv` внутри репозитория. Текущая проверенная конфигурация: Python 3.12, PyTorch 2.16.0+cpu, torchvision 0.29.2+cpu.
+![PaDiM: original, heatmap, predicted mask и contour](docs/images/padim-inference.png)
 
-Для CPU на Windows PowerShell:
+## Быстрый старт
+
+Проверенная конфигурация: Python 3.12, PyTorch 2.16.0+cpu и torchvision 0.29.2+cpu. Команды для Windows PowerShell скачивают готовую модель `bottle` и запускают инференс без fit и локального датасета MVTec AD:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install --upgrade pip
 .venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
-.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.venv\Scripts\python.exe -m pip install -e . "huggingface_hub>=0.34,<2"
+.venv\Scripts\hf.exe download saonefour/mvtec-padim-bottle-r18-l12 --repo-type model --local-dir artifacts/bottle/padim_r18_l12
+.venv\Scripts\python.exe scripts\infer.py --config configs\experiments\padim_r18_bottle_l12.yaml --image path\to\image.png
 ```
+
+Первый инференс дополнительно загрузит стандартные веса ResNet-18 через torchvision. Команды для `leather`, обучения и оценки приведены ниже.
 
 ## Данные
 
@@ -219,23 +225,9 @@ AUPRO реализован на PyTorch с 8-connected регионами, 200 �
 
 Тестовый набор использовался для оценки текущих заранее зафиксированных конфигураций. Это следует учитывать при сравнении нескольких экспериментов.
 
-## Загрузка готовых моделей
+## Готовые модели
 
-Полные комплекты для Hugging Face подготовлены в `huggingface/mvtec-padim-bottle-r18-l12/` и `huggingface/mvtec-padim-leather-r18-l12-val20/`. Они включают веса, конфигурации, split, метрики, model cards, лицензии и точные inference-зависимости.
-
-После загрузки моделей на Hugging Face их можно разместить в ожидаемых проектом каталогах:
-
-```powershell
-.venv\Scripts\python.exe -m pip install "huggingface_hub>=0.34,<2"
-hf download saonefour/mvtec-padim-bottle-r18-l12 --repo-type model --local-dir artifacts/bottle/padim_r18_l12
-hf download saonefour/mvtec-padim-leather-r18-l12-val20 --repo-type model --local-dir artifacts/leather/padim_r18_l12_seed42_val20
-```
-
-После этого notebook и CLI могут использовать готовые модели без повторного fit. Первый инференс дополнительно загрузит стандартные веса ResNet-18 через torchvision.
-
-## Модели на Hugging Face
-- [PaDiM для MVTec AD Bottle](https://huggingface.co/saonefour/mvtec-padim-bottle-r18-l12)
-- [PaDiM для MVTec AD Leather](https://huggingface.co/saonefour/mvtec-padim-leather-r18-l12-val20) 
+Самодостаточные HF-комплекты находятся в `huggingface/mvtec-padim-bottle-r18-l12/` и `huggingface/mvtec-padim-leather-r18-l12-val20/`. Они включают веса, конфигурации, split, метрики, model cards, лицензии и точные inference-зависимости. Ссылки и команда скачивания модели `bottle` приведены в быстром старте; модель `leather` скачивается в `artifacts/leather/padim_r18_l12_seed42_val20`.
 
 ## Лицензии
 

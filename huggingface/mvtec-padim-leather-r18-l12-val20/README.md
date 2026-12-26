@@ -27,7 +27,7 @@ This repository contains custom PyTorch artifacts, not a Transformers checkpoint
 - Split seed / feature seed: 42 / 42.
 - Artifact format version: 1.
 
-The source implementation is available at `https://github.com/saonefour/anomaly-detection` (release `v0.1.0`). Replace the placeholder with the actual account before publishing this card.
+The source implementation is available on [GitHub](https://github.com/saonefour/anomaly-detection) in release [`v0.1.0`](https://github.com/saonefour/anomaly-detection/releases/tag/v0.1.0).
 
 ## Intended use
 
