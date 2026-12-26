@@ -233,28 +233,9 @@ hf download saonefour/mvtec-padim-leather-r18-l12-val20 --repo-type model --loca
 
 После этого notebook и CLI могут использовать готовые модели без повторного fit. Первый инференс дополнительно загрузит стандартные веса ResNet-18 через torchvision.
 
-## Проверки перед публикацией
-
-```powershell
-.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.venv\Scripts\pre-commit.exe install
-.venv\Scripts\pre-commit.exe run --all-files
-.venv\Scripts\python.exe -m pytest -q
-```
-
-GitHub Actions выполняет Ruff и pytest на Python 3.10 и 3.12, а также запускает все pre-commit hooks на чистой копии репозитория.
-
-## Публикация проекта
-
-| Место | Что публиковать |
-|---|---|
-| GitHub | Исходный код `src/`, скрипты, YAML-конфиги, тесты, notebook, публичные результаты `docs/results/`, CI, `pyproject.toml`, README, отчёт и MIT LICENSE |
-| Hugging Face | Два самодостаточных каталога из `huggingface/`: `bottle/l12` и `leather/l12_val20` |
-| Только локально | `.venv`, MVTec data, `outputs`, W&B runs, кэши и тяжёлые артефакты промежуточных экспериментов |
-
-Все YAML-конфиги экспериментов можно хранить на GitHub: они небольшие и нужны для воспроизводимости. Каталоги `data/`, `artifacts/`, `outputs/`, `wandb/` и файлы `*.pt` исключены через `.gitignore`. Публичная таблица `docs/results/experiments.csv` не содержит локальных путей.
-
-Каждый HF-комплект содержит `stats.pt`, `feature_indices.pt`, `config.yaml`, `metadata.json`, `split.json`, `metrics.json`, `README.md`, `LICENSE`, `NOTICE` и `requirements-inference.txt`. `stats.pt` хранит статистику PaDiM и пороги, `feature_indices.pt` — выбранные каналы, model card — метрики, рабочий пример загрузки и ограничения. Стандартные ImageNet-веса ResNet-18 загружаются через torchvision и не дублируются. Промежуточные эксперименты на Hugging Face не нужны.
+## Модели на Hugging Face
+- [PaDiM для MVTec AD Bottle](https://huggingface.co/saonefour/mvtec-padim-bottle-r18-l12)
+- [PaDiM для MVTec AD Leather](https://huggingface.co/saonefour/mvtec-padim-leather-r18-l12-val20) 
 
 ## Лицензии
 
